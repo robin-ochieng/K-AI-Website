@@ -256,14 +256,7 @@ const KenbrightWebsite = () => {
     };
   }, []);
 
-  // Add Inter font for more professional look
-  useEffect(() => {
-    const link = document.createElement('link');
-    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap';
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-    document.body.style.fontFamily = '"Inter", sans-serif';
-  }, []);
+  // Font is loaded via index.html and applied via Tailwind's font-sans class.
 
   // Advanced typing animation
   useEffect(() => {
