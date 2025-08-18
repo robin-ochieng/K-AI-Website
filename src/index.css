@@ -5,6 +5,11 @@
 @tailwind utilities;
 
 /* Custom animations */
+/* Merged from inline styles in KenbrightWebsite.jsx */
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -38,9 +43,14 @@
   }
 }
 
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes float {
   0%, 100% {
-    transform: translate(-50%, -50%) translateY(0px);
+  transform: translate(-50%, -50%) translateY(0px);
   }
   50% {
     transform: translate(-50%, -50%) translateY(-20px);
@@ -77,6 +87,49 @@
   }
 }
 
+@keyframes float-particle {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(20px, -20px); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.5); }
+}
+
+@keyframes progress-bar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes bounce-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-10px) translateX(5px); }
+  66% { transform: translateY(5px) translateX(-5px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(200%) skewX(-12deg); }
+}
+
 @keyframes gradient-shift {
   0% {
     background-position: 0% 50%;
@@ -101,6 +154,10 @@
   animation: scale-in 0.5s ease-out forwards;
 }
 
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
@@ -122,6 +179,42 @@
   animation: gradient-shift 3s ease infinite;
 }
 
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 6s ease infinite;
+  will-change: background-position;
+}
+
+.animate-float-particle { animation: float-particle 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-progress-bar { animation: progress-bar 3s ease-out infinite; }
+.animate-bounce-x { animation: bounce-x 1s ease-in-out infinite; }
+.animate-orbit { animation: orbit 4s linear infinite; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+/* Animation delays utilities */
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+.animation-delay-1000 { animation-delay: 1000ms; }
+.animation-delay-1500 { animation-delay: 1500ms; }
+
+/* Custom 3D hover utilities */
+.hover\:rotate-y-5:hover { transform: perspective(1000px) rotateY(5deg) scale(1.05); }
+.hover\:-rotate-y-5:hover { transform: perspective(1000px) rotateY(-5deg) scale(1.05); }
+.hover\:translate-z-10:hover { transform: perspective(1000px) translateZ(10px) scale(1.05); }
+.group { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Typography smoothing */
+h1 {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optional long duration util for shimmer */
+.duration-1500 { transition-duration: 1500ms; }
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
@@ -137,4 +230,10 @@ html {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up { animation: none; }
+  .hover\:-translate-y-0\.5:hover { transform: none; }
 }

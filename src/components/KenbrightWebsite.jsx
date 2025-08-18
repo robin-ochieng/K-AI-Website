@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
-import WhatWeDo from './WhatWeDo';
-import Games from './Games';
-import Training from './Training';
 import Footer from './Footer';
 import ScheduleModal from './ScheduleModal';
+
+// Lazy-load non-critical sections
+const WhatWeDo = React.lazy(() => import('./WhatWeDo'));
+const Games = React.lazy(() => import('./Games'));
+const Training = React.lazy(() => import('./Training'));
 
 
 
@@ -54,20 +56,48 @@ const KenbrightWebsite = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.target.id) {
             setVisibleSections((prev) => new Set(prev).add(entry.target.id));
-            // We only add once; no need to remove from set when leaving viewport
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1, root: null, rootMargin: '0px 0px -20% 0px' }
     );
 
-    const sections = document.querySelectorAll('section[id]');
-    sections.forEach((section) => observer.observe(section));
+    const observeExisting = () => {
+      document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
+      // Mark any section already in viewport as visible immediately
+      document.querySelectorAll('section[id]').forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
+        if (inView && section.id) {
+          setVisibleSections((prev) => new Set(prev).add(section.id));
+        }
+      });
+    };
+
+    // Observe any sections already in the DOM
+    observeExisting();
+
+    // Also observe sections that are added later (e.g., after lazy-loading)
+    const mo = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === 1) {
+            const el = node;
+            if (el.matches && el.matches('section[id]')) observer.observe(el);
+            if (el.querySelectorAll) {
+              el.querySelectorAll('section[id]').forEach((sec) => observer.observe(sec));
+            }
+          }
+        });
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      sections.forEach((section) => observer.unobserve(section));
+      observer.disconnect();
+      mo.disconnect();
     };
   }, []);
 
@@ -201,332 +231,19 @@ const KenbrightWebsite = () => {
 
   <Hero canvasRef={canvasRef} mousePosition={mousePosition} isLoaded={isLoaded} typedText={typedText} />
 
-  <WhatWeDo isVisible={visibleSections.has('what-we-do')} />
+  <Suspense fallback={<section className="py-20" /> }>
+    <WhatWeDo isVisible={visibleSections.has('what-we-do')} />
+  </Suspense>
 
-      <Games isVisible={visibleSections.has('games')} />
+  <Suspense fallback={<section className="py-20" /> }>
+    <Games isVisible={visibleSections.has('games')} />
+  </Suspense>
 
-  <Training isVisible={visibleSections.has('training')} />
+  <Suspense fallback={<section className="py-20" /> }>
+    <Training isVisible={visibleSections.has('training')} />
+  </Suspense>
 
   <Footer />
-
-      <style jsx>{`
-        @keyframes gradient-x {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-        
-        @keyframes spin-slow {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        
-        @keyframes slide-up {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes scale-in {
-          from {
-            opacity: 0;
-            transform: scale(0.9);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-        
-        .animate-gradient-x {
-          background-size: 200% 200%;
-          animation: gradient-x 6s ease infinite;
-          will-change: background-position;
-        }
-
-        h1 {
-          text-rendering: optimizeLegibility;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }          
-        
-        .animate-spin-slow {
-          animation: spin-slow 20s linear infinite;
-        }
-        
-        .animate-slide-up {
-          animation: slide-up 0.6s ease-out forwards;
-        }
-        
-        .animate-scale-in {
-          animation: scale-in 0.6s ease-out forwards;
-        }
-
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-fade-in-up {
-          animation: fade-in-up 0.5s ease-out forwards;
-        }
-
-        .animation-delay-300 {
-          animation-delay: 300ms;
-        }
-        
-        .group-hover\\:rotate-\\[360deg\\] {
-          transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        @supports (transform-style: preserve-3d) {
-          .hover\\:rotate-1:hover {
-            transform: translateY(-12px) rotateX(-2deg) rotateY(2deg);
-          }
-          
-          .hover\\:-rotate-1:hover {
-            transform: translateY(-12px) rotateX(-2deg) rotateY(-2deg);
-          }
-          
-          .hover\\:skew-y-1:hover {
-            transform: translateY(-12px) skewY(1deg);
-          }
-          
-          .hover\\:-skew-y-1:hover {
-            transform: translateY(-12px) skewY(-1deg);
-          }
-        }          
-
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-
-        @keyframes bounce-slow {
-          0%, 100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-5px);
-          }
-        }
-
-        @keyframes wiggle {
-          0%, 100% {
-            transform: rotate(0deg);
-          }
-          25% {
-            transform: rotate(-5deg);
-          }
-          75% {
-            transform: rotate(5deg);
-          }
-        }
-
-        @keyframes float-particle {
-          0% {
-            transform: translate(0, 0);
-            opacity: 0;
-          }
-          10% {
-            opacity: 1;
-          }
-          90% {
-            opacity: 1;
-          }
-          100% {
-            transform: translate(20px, -20px);
-            opacity: 0;
-          }
-        }
-
-        @keyframes pulse-glow {
-          0%, 100% {
-            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
-          }
-          50% {
-            box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
-          }
-        }
-
-        @keyframes progress-bar {
-          0% {
-            width: 0%;
-          }
-          100% {
-            width: 100%;
-          }
-        }
-
-        @keyframes bounce-x {
-          0%, 100% {
-            transform: translateX(0);
-          }
-          50% {
-            transform: translateX(3px);
-          }
-        }
-
-        @keyframes orbit {
-          from {
-            transform: rotate(0deg) translateX(30px) rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg) translateX(30px) rotate(-360deg);
-          }
-        }
-
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-
-        .animate-bounce-slow {
-          animation: bounce-slow 2s ease-in-out infinite;
-        }
-
-        .animate-wiggle {
-          animation: wiggle 2s ease-in-out infinite;
-        }
-
-        .animate-float-particle {
-          animation: float-particle 3s ease-in-out infinite;
-        }
-
-        .animate-pulse-glow {
-          animation: pulse-glow 2s ease-in-out infinite;
-        }
-
-        .animate-progress-bar {
-          animation: progress-bar 3s ease-out infinite;
-        }
-
-        .animate-bounce-x {
-          animation: bounce-x 1s ease-in-out infinite;
-        }
-
-        .animate-orbit {
-          animation: orbit 4s linear infinite;
-        }
-
-        .animation-delay-500 {
-          animation-delay: 500ms;
-        }
-
-        .animation-delay-1000 {
-          animation-delay: 1000ms;
-        }
-
-        @keyframes float-slow {
-          0%, 100% {
-            transform: translateY(0px) translateX(0px);
-          }
-          33% {
-            transform: translateY(-10px) translateX(5px);
-          }
-          66% {
-            transform: translateY(5px) translateX(-5px);
-          }
-        }
-
-        @keyframes pulse-slow {
-          0%, 100% {
-            opacity: 0.5;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.8;
-            transform: scale(1.1);
-          }
-        }
-
-        @keyframes shimmer {
-          0% {
-            transform: translateX(-100%) skewX(-12deg);
-          }
-          100% {
-            transform: translateX(200%) skewX(-12deg);
-          }
-        }
-
-        .animate-float-slow {
-          animation: float-slow 6s ease-in-out infinite;
-        }
-
-        .animate-pulse-slow {
-          animation: pulse-slow 3s ease-in-out infinite;
-        }
-
-        .animation-delay-1000 {
-          animation-delay: 1000ms;
-        }
-
-        .animation-delay-1500 {
-          animation-delay: 1500ms;
-        }
-
-        /* 3D rotation effects */
-        .hover\\:rotate-y-5:hover {
-          transform: perspective(1000px) rotateY(5deg) scale(1.05);
-        }
-
-        .hover\\:-rotate-y-5:hover {
-          transform: perspective(1000px) rotateY(-5deg) scale(1.05);
-        }
-
-        .hover\\:translate-z-10:hover {
-          transform: perspective(1000px) translateZ(10px) scale(1.05);
-        }
-
-        /* Smooth transitions for 3D effects */
-        .group {
-          transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-        }      
-
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        .animate-fade-in {
-          animation: fade-in 0.3s ease-out;
-        }
-                  
-        @media (prefers-reduced-motion: reduce) {
-          .animate-fade-in-up {
-            animation: none;
-          }
-          
-          .hover\\:-translate-y-0\\.5:hover {
-            transform: none;
-          }
-        }          
-      `}</style>
 
       <ScheduleModal
         isOpen={isScheduleModalOpen}

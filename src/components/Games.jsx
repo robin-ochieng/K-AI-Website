@@ -103,26 +103,26 @@ const useGamesBackground = () => {
 const Games = React.memo(function Games({ isVisible }) {
   const bgRef = useGamesBackground();
   return (
-    <section id="games" className="py-20 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+  <section id="games" className="py-24 md:py-28 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
       <div className="absolute inset-0 bg-black opacity-40"></div>
-      <canvas ref={bgRef} className="absolute inset-0 opacity-60" style={{ mixBlendMode: 'screen' }} />
+      <canvas ref={bgRef} className="absolute inset-0 opacity-60 w-full h-full" style={{ mixBlendMode: 'screen' }} />
       <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-500 opacity-10 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-96 bg-gradient-to-t from-cyan-500/10 to-transparent blur-3xl"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div className="text-center mb-16 md:mb-20 lg:mb-24">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Interactive Learning Games</h2>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">Engage with our innovative educational games designed to make learning enjoyable and effective</p>
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          <div className={`relative bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-2xl p-8 transform hover:scale-105 transition-all duration-500 border border-slate-700 ${isVisible ? 'animate-float opacity-100' : 'opacity-0 scale-90'}`}>
+        <div className="max-w-2xl w-full mx-auto flex justify-center px-4 mt-16 md:mt-20 lg:mt-24 z-20">
+          <div className={`relative w-full bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-2xl p-8 md:p-10 transform transition-all duration-500 border border-slate-700 overflow-hidden ${isVisible ? 'opacity-100' : 'opacity-0 scale-90'}`}>
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500 -z-10"></div>
-            <div className="absolute top-0 left-0 w-20 h-20">
+            <div className="absolute top-0 left-0 w-20 h-20 pointer-events-none">
               <div className="absolute top-2 left-2 w-3 h-3 bg-blue-400 rounded-full animate-ping"></div>
               <div className="absolute top-4 left-4 w-2 h-2 bg-cyan-400 rounded-full animate-ping animation-delay-500"></div>
             </div>
-            <div className="absolute bottom-0 right-0 w-20 h-20">
+            <div className="absolute bottom-0 right-0 w-20 h-20 pointer-events-none">
               <div className="absolute bottom-2 right-2 w-3 h-3 bg-teal-400 rounded-full animate-ping animation-delay-1000"></div>
             </div>
 
