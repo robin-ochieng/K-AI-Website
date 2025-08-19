@@ -65,8 +65,7 @@ const Navbar = React.memo(function Navbar({ navItems, scrolled, isMenuOpen, onTo
               {item}
             </a>
           ))}
-          {/* Intentionally leaving mobile 'Schedule Demo' behavior unchanged from original (no onClick) */}
-          <button className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300">
+          <button onClick={onOpenSchedule} className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300">
             Schedule Demo
           </button>
         </div>

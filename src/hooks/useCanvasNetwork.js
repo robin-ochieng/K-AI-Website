@@ -40,8 +40,14 @@ export default function useCanvasNetwork(canvasRef) {
 
     for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf;
+    let running = true;
     const animate = () => {
+      if (!running || prefersReduced || document.hidden) {
+        raf = requestAnimationFrame(animate);
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach((p, i) => {
@@ -68,10 +74,13 @@ export default function useCanvasNetwork(canvasRef) {
     animate();
 
     const onResize = () => setSize();
+    const onVisibility = () => { running = !document.hidden; };
     window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [canvasRef]);

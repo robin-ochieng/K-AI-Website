@@ -3,7 +3,6 @@ import Navbar from './Navbar';
 import Hero from './Hero';
 import Footer from './Footer';
 import ScheduleModal from './ScheduleModal';
-import SkeletonSection from './SkeletonSection';
 import useTypingEffect from '../hooks/useTypingEffect';
 import useIntersectionSections from '../hooks/useIntersectionSections';
 import useParallaxMouse from '../hooks/useParallaxMouse';

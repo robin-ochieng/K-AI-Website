@@ -62,8 +62,14 @@ const useGamesBackground = () => {
     const orbs = [];
     for (let i = 0; i < 30; i++) orbs.push(new GlowingOrb());
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animationId;
+    let running = true;
     const animate = () => {
+      if (!running || prefersReduced || document.hidden) {
+        animationId = requestAnimationFrame(animate);
+        return;
+      }
       ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       orbs.sort((a, b) => b.z - a.z);
@@ -91,9 +97,11 @@ const useGamesBackground = () => {
     };
 
     animate();
-    const handleResize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-    window.addEventListener('resize', handleResize);
-    return () => { cancelAnimationFrame(animationId); window.removeEventListener('resize', handleResize); };
+  const handleResize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+  const onVisibility = () => { running = !document.hidden; };
+  window.addEventListener('resize', handleResize);
+  document.addEventListener('visibilitychange', onVisibility);
+  return () => { cancelAnimationFrame(animationId); window.removeEventListener('resize', handleResize); document.removeEventListener('visibilitychange', onVisibility); };
   }, []);
 
   return canvasRef;
