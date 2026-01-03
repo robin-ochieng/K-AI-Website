@@ -534,11 +534,6 @@ const KenbrightWebsite = () => {
         
         {/* Main content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-12">
-          {/* Premium badge */}
-          <div className={`inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20 mb-8 transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
-            <Zap className="w-4 h-4 text-blue-400" />
-            <span className="text-sm font-medium text-white/90">Enterprise AI Platform</span>
-          </div>          
           {/* Main heading */}
           <h1 className={`text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 transition-all duration-1000 delay-200 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             <span className="block text-white/90 mb-2">Empowering Tomorrow with</span>
@@ -566,48 +561,6 @@ const KenbrightWebsite = () => {
             </span>{' '}
             designed for the finance and insurance sectors.
           </p>
-          
-          {/* Enhanced Trust indicators with glass-morphism cards */}
-          <div className={`flex flex-wrap justify-center gap-4 md:gap-6 mb-12 transition-all duration-1000 delay-400 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-            {/* Advanced AI Agents */}
-            <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-blue-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
-              <div className="relative bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-xl px-4 py-3 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-1.5 bg-gradient-to-br from-blue-400/20 to-blue-600/20 rounded-lg">
-                    <Brain className="w-5 h-5 text-blue-400" />
-                  </div>
-                  <span className="text-sm font-medium text-gray-200">Advanced AI Agents</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Enterprise Integration */}
-            <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-cyan-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
-              <div className="relative bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-xl px-4 py-3 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-1.5 bg-gradient-to-br from-cyan-400/20 to-cyan-600/20 rounded-lg">
-                    <Network className="w-5 h-5 text-cyan-400" />
-                  </div>
-                  <span className="text-sm font-medium text-gray-200">Enterprise Integration</span>
-                </div>
-              </div>
-            </div>
-
-            {/* IFRS 17 Certified */}
-            <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-teal-400/20 to-teal-600/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
-              <div className="relative bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-xl px-4 py-3 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-1.5 bg-gradient-to-br from-teal-400/20 to-teal-600/20 rounded-lg">
-                    <Shield className="w-5 h-5 text-teal-400" />
-                  </div>
-                  <span className="text-sm font-medium text-gray-200">IFRS 17 Certified</span>
-                </div>
-              </div>
-            </div>
-          </div>
           
           {/* Premium CTAs */}
           <div className={`flex flex-col sm:flex-row gap-6 justify-center transition-all duration-1000 delay-500 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
